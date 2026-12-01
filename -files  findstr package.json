@@ -1,0 +1,37 @@
+[33mcommit 0eee03605f55760895f6067190049b9baf61674c[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Author: YUVARAJ-2-9 <yuvarajyuvaraj1417@gmail.com>
+Date:   Fri Aug 21 13:54:28 2026 +0530
+
+    chnages
+
+ my-portfolio/.gitignore                      |   24 [31m-[m
+ my-portfolio/README.md                       |   16 [31m-[m
+ my-portfolio/eslint.config.js                |   29 [31m-[m
+ my-portfolio/index.html                      |   13 [31m-[m
+ my-portfolio/package-lock.json               | 3543 [31m--------------------------[m
+ my-portfolio/package.json                    |   37 [31m-[m
+ my-portfolio/postcss.config.js               |    6 [31m-[m
+ my-portfolio/public/favicon.svg              |    1 [31m-[m
+ my-portfolio/public/icons.svg                |   24 [31m-[m
+ my-portfolio/src/App.css                     |   48 [31m-[m
+ my-portfolio/src/App.jsx                     |   48 [31m-[m
+ my-portfolio/src/assets/hero.png             |  Bin [31m44919[m -> [32m0[m bytes
+ my-portfolio/src/assets/react.svg            |    1 [31m-[m
+ my-portfolio/src/assets/vite.svg             |    1 [31m-[m
+ my-portfolio/src/components/About.jsx        |  169 [31m--[m
+ my-portfolio/src/components/Achievements.jsx |   72 [31m-[m
+ my-portfolio/src/components/Contact.jsx      |  191 [31m--[m
+ my-portfolio/src/components/Cursor.jsx       |   32 [31m-[m
+ my-portfolio/src/components/Footer.jsx       |   52 [31m-[m
+ my-portfolio/src/components/Hero.jsx         |  283 [31m--[m
+ my-portfolio/src/components/Navbar.jsx       |  106 [31m-[m
+ my-portfolio/src/components/Particles.jsx    |  105 [31m-[m
+ my-portfolio/src/components/Projects.jsx     |  179 [31m--[m
+ my-portfolio/src/components/Services.jsx     |  165 [31m--[m
+ my-portfolio/src/components/Skills.jsx       |  189 [31m--[m
+ my-portfolio/src/index.css                   |   88 [31m-[m
+ my-portfolio/src/main.jsx                    |   10 [31m-[m
+ my-portfolio/tailwind.config.js              |   41 [31m-[m
+ my-portfolio/vite.config.js                  |    7 [31m-[m
+ src/components/Hero.jsx                      |    2 [32m+[m[31m-[m
+ 30 files changed, 1 insertion(+), 5481 deletions(-)
