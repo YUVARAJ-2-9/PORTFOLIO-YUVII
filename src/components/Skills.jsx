@@ -12,62 +12,19 @@ import {
 import HeroParticles from './HeroParticles';
 
 const skillOrbitItems = [
-  {
-    id: 1,
-    name: 'Java',
-    group: 'Practicing',
-    icon: Coffee,
-    note: 'Practicing core syntax, OOPs concepts & problem logic',
-  },
-  {
-    id: 2,
-    name: 'Spring Basics',
-    group: 'Backend',
-    icon: Leaf,
-    note: 'Learning foundational Spring concepts; advancing step by step',
-  },
-  {
-    id: 3,
-    name: 'Postman',
-    group: 'Tool',
-    icon: Send,
-    note: 'Testing endpoints & inspecting request/response payloads',
-  },
-  {
-    id: 4,
-    name: 'VS Code',
-    group: 'Tool',
-    icon: Code2,
-    note: 'Everyday editor for writing, debugging & organizing code',
-  },
-  {
-    id: 5,
-    name: 'Git & GitHub',
-    group: 'Tool',
-    icon: GitBranch,
-    note: 'Tracking changes, commits & keeping practice repositories clean',
-  },
-  {
-    id: 6,
-    name: 'Vercel',
-    group: 'Deploy',
-    icon: Globe,
-    note: 'Deploying web builds & previewing live updates',
-  },
-  {
-    id: 7,
-    name: 'DSA & CS',
-    group: 'Learning',
-    icon: Cpu,
-    note: 'Actively studying data structures, algorithms & core CS subjects',
-  },
+  { id: 1, name: 'Java', group: 'Practicing', icon: Coffee },
+  { id: 2, name: 'Spring Basics', group: 'Backend', icon: Leaf },
+  { id: 3, name: 'Postman', group: 'Tool', icon: Send },
+  { id: 4, name: 'VS Code', group: 'Tool', icon: Code2 },
+  { id: 5, name: 'Git & GitHub', group: 'Tool', icon: GitBranch },
+  { id: 6, name: 'Vercel', group: 'Deploy', icon: Globe },
+  { id: 7, name: 'DSA & CS', group: 'Learning', icon: Cpu },
 ];
 
 // Automatic loop: 'stacked' -> 'dealing' -> 'orbiting' -> 'shuffling' -> 'dealing' -> 'orbiting'...
 const Skills = () => {
   const [stage, setStage] = useState('stacked');
   const [paused, setPaused] = useState(false);
-  const [hoveredSkill, setHoveredSkill] = useState(null);
   const [orbitAngle, setOrbitAngle] = useState(0);
   const [cycleCount, setCycleCount] = useState(0);
   const [isMobile, setIsMobile] = useState(
@@ -128,7 +85,7 @@ const Skills = () => {
     return () => cancelAnimationFrame(rafId);
   }, [stage, paused]);
 
-  const radius = isMobile ? 112 : 176;
+  const radius = isMobile ? 114 : 180;
   const totalCount = skillOrbitItems.length;
 
   return (
@@ -138,12 +95,12 @@ const Skills = () => {
     >
       <HeroParticles />
 
-      <div className="max-w-5xl w-full mx-auto z-10 flex flex-col items-center space-y-5">
+      <div className="max-w-5xl w-full mx-auto z-10 flex flex-col items-center space-y-6">
         {/* Top Header */}
-        <div className="text-center space-y-2.5 max-w-2xl">
+        <div className="text-center space-y-2">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-zinc-300 text-xs font-mono backdrop-blur-md">
             <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>SKILLS &amp; TOOLS • HONEST STACK</span>
+            <span>SKILLS &amp; TOOLS</span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
@@ -152,21 +109,13 @@ const Skills = () => {
               practicing &amp; learning.
             </span>
           </h2>
-
-          <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            No inflated ratings—just the tools I use day-to-day, the backend basics I&apos;m
-            practicing, and the core CS &amp; DSA foundations I&apos;m actively building.
-          </p>
         </div>
 
         {/* Open Orbit Arena */}
         <div
-          className="relative w-full max-w-[460px] h-[320px] sm:h-[425px] flex items-center justify-center select-none"
+          className="relative w-full max-w-[460px] h-[330px] sm:h-[440px] flex items-center justify-center select-none"
           onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => {
-            setPaused(false);
-            setHoveredSkill(null);
-          }}
+          onMouseLeave={() => setPaused(false)}
         >
           {/* Center Hub: 7+ Skills */}
           <motion.div
@@ -184,13 +133,6 @@ const Skills = () => {
           >
             <span className="text-lg sm:text-2xl font-extrabold text-white tracking-tight">
               7+ Skills
-            </span>
-            <span className="text-[10px] font-mono text-emerald-300/90 mt-0.5">
-              {stage === 'shuffling'
-                ? 'SHUFFLING'
-                : stage === 'dealing'
-                ? 'DEALING'
-                : 'CORE STACK'}
             </span>
           </motion.div>
 
@@ -252,7 +194,7 @@ const Skills = () => {
                 x: spotX,
                 y: spotY,
                 rotate: 0,
-                scale: hoveredSkill?.id === item.id ? 1.08 : 1,
+                scale: 1,
               };
               transitionProps = {
                 duration: 0.03,
@@ -265,8 +207,6 @@ const Skills = () => {
                 key={item.id}
                 animate={animateProps}
                 transition={transitionProps}
-                onMouseEnter={() => setHoveredSkill(item)}
-                onMouseLeave={() => setHoveredSkill(null)}
                 style={{
                   zIndex: stage === 'stacked' ? idx + 1 : 15,
                   background:
@@ -274,7 +214,7 @@ const Skills = () => {
                   boxShadow:
                     '0 12px 28px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.16)',
                 }}
-                className="absolute w-20 h-20 sm:w-24 sm:h-24 rounded-full border border-white/15 hover:border-emerald-400/70 backdrop-blur-xl flex flex-col items-center justify-center text-center p-2 cursor-pointer transition-colors"
+                className="absolute w-20 h-20 sm:w-24 sm:h-24 rounded-full border border-white/15 hover:border-emerald-400/70 backdrop-blur-xl flex flex-col items-center justify-center text-center p-2 cursor-default transition-colors"
               >
                 <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-300 mb-1 shrink-0" />
                 <span className="text-[10px] sm:text-xs font-semibold text-white leading-tight line-clamp-2">
@@ -287,9 +227,6 @@ const Skills = () => {
             );
           })}
         </div>
-
-        {/* Neat Bottom Strip: Hover Detail + Honest Breakdown */}
-        
       </div>
     </section>
   );
