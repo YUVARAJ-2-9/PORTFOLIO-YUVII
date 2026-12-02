@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { GraduationCap, MapPin, Target, Cpu, Boxes, Hammer, Flame } from 'lucide-react';
+import { GraduationCap, MapPin, Cpu, Boxes, Hammer, Flame } from 'lucide-react';
 import HeroParticles from './HeroParticles';
 
 const rummyCards = [
@@ -132,7 +132,7 @@ const About = () => {
       <HeroParticles />
 
       <div className="max-w-6xl w-full mx-auto z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        {/* Left Side: Bold, Spacious & Easy-to-Read Intro */}
+        {/* Left Side: Clean & Focused Intro */}
         <motion.div
           initial={{ opacity: 0, x: -24 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -154,7 +154,8 @@ const About = () => {
 
           <p className="text-base sm:text-lg text-zinc-300/90 leading-relaxed font-normal">
             I&apos;m <span className="text-white font-semibold">Yuvaraj</span>, a B.Sc. Computer
-            Science student at KG College of Arts &amp; Science.  I&apos;m focusing on Core CS, OOPs, and
+            Science student at KG College of Arts &amp; Science. I&apos;m not claiming to be a
+            complete software engineer yet—right now I&apos;m focusing on Core CS, OOPs, and
             building real habits one day at a time.
           </p>
 
@@ -167,16 +168,12 @@ const About = () => {
               <MapPin className="w-4 h-4 text-emerald-400 shrink-0" />
               Coimbatore, Tamil Nadu
             </span>
-            <span className="inline-flex items-center gap-2">
-              <Target className="w-4 h-4 text-emerald-400 shrink-0" />
-              Daily Upgrade Mode
-            </span>
           </div>
         </motion.div>
 
-        {/* Right Side: Responsive Glassy 4-Card Rummy Fan & Weave Shuffle */}
+        {/* Right Side: Glassy 4-Card Rummy Fan & Weave Shuffle */}
         <div
-          className="lg:col-span-6 w-full flex flex-col items-center justify-center min-h-[340px] sm:min-h-[430px] relative select-none overflow-hidden sm:overflow-visible"
+          className="lg:col-span-6 w-full flex items-center justify-center min-h-[340px] sm:min-h-[430px] relative select-none overflow-hidden sm:overflow-visible"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
@@ -203,7 +200,7 @@ const About = () => {
                     boxShadow:
                       '0 20px 45px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.16)',
                   }}
-                  className="absolute w-40 sm:w-56 h-60 sm:h-72 rounded-2xl border border-white/15 hover:border-emerald-400/50 p-3.5 sm:p-5 flex flex-col justify-between backdrop-blur-xl cursor-pointer transition-colors"
+                  className="absolute w-40 sm:w-56 h-60 sm:h-72 rounded-2xl border border-white/15 hover:border-emerald-400/50 p-4 sm:p-5 flex flex-col justify-between backdrop-blur-xl cursor-pointer transition-colors"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-[9px] sm:text-[10px] font-mono tracking-wider sm:tracking-widest text-emerald-300">
@@ -223,21 +220,10 @@ const About = () => {
                       {card.desc}
                     </p>
                   </div>
-
-                  <div className="pt-1.5 sm:pt-2 border-t border-white/10 flex items-center justify-between text-[9px] sm:text-[10px] font-mono text-zinc-400">
-                    <span>RUMMY DECK</span>
-                    <span className="text-emerald-300">#{card.id}</span>
-                  </div>
                 </motion.div>
               );
             })}
           </div>
-
-          <p className="text-[11px] font-mono text-zinc-500 mt-2">
-            {paused
-              ? 'Paused on hover • Move cursor out to resume'
-              : `Step: ${phase.toUpperCase()} (fan → close → shuffle)`}
-          </p>
         </div>
       </div>
     </section>
