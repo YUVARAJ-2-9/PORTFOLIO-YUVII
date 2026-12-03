@@ -85,7 +85,7 @@ const Skills = () => {
     return () => cancelAnimationFrame(rafId);
   }, [stage, paused]);
 
-  const radius = isMobile ? 96 : 180;
+  const radius = isMobile ? 102 : 180;
   const totalCount = skillOrbitItems.length;
 
   return (
@@ -113,7 +113,7 @@ const Skills = () => {
 
         {/* Open Orbit Arena */}
         <div
-          className="relative w-full max-w-[460px] h-[300px] sm:h-[440px] flex items-center justify-center select-none"
+          className="relative w-full max-w-[460px] h-[320px] sm:h-[440px] flex items-center justify-center select-none"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onTouchStart={() => setPaused(true)}
@@ -131,9 +131,9 @@ const Skills = () => {
               boxShadow:
                 '0 0 40px rgba(16,185,129,0.16), inset 0 1px 0 rgba(255,255,255,0.2)',
             }}
-            className="w-20 h-20 sm:w-32 sm:h-32 rounded-full border border-emerald-400/40 backdrop-blur-xl flex flex-col items-center justify-center text-center z-20"
+            className="w-24 h-24 sm:w-32 sm:h-32 shrink-0 rounded-full border border-emerald-400/40 backdrop-blur-xl flex flex-col items-center justify-center text-center z-20"
           >
-            <span className="text-base sm:text-2xl font-extrabold text-white tracking-tight">
+            <span className="text-lg sm:text-2xl font-extrabold text-white tracking-tight">
               7+ Skills
             </span>
           </motion.div>
@@ -148,7 +148,7 @@ const Skills = () => {
             const spotY = Math.sin(currentRad) * radius;
 
             const spiralAngle = (idx * 55 + 35) * (Math.PI / 180);
-            const swirlRadius = isMobile ? 42 : 78;
+            const swirlRadius = isMobile ? 44 : 78;
             const crossX = Math.cos(spiralAngle) * swirlRadius;
             const crossY = Math.sin(spiralAngle) * swirlRadius;
 
@@ -216,7 +216,7 @@ const Skills = () => {
                   boxShadow:
                     '0 12px 28px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.16)',
                 }}
-                className="absolute w-18 h-18 sm:w-24 sm:h-24 rounded-full border border-white/15 hover:border-emerald-400/70 backdrop-blur-xl flex flex-col items-center justify-center text-center p-1.5 sm:p-2 cursor-default transition-colors"
+                className="absolute w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-full border border-white/15 hover:border-emerald-400/70 backdrop-blur-xl flex flex-col items-center justify-center text-center p-1.5 sm:p-2 cursor-default transition-colors"
               >
                 <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-300 mb-0.5 sm:mb-1 shrink-0" />
                 <span className="text-[10px] sm:text-xs font-semibold text-white leading-tight line-clamp-2">
