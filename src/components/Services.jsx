@@ -1,165 +1,206 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { Layout, GitBranch } from 'lucide-react';
+import HeroParticles from './HeroParticles';
 
-const services = [
+const servicesData = [
   {
-    icon: '🌐',
-    number: '01',
-    title: 'Full Stack Web Development',
-    subtitle: 'MERN Stack',
-    desc: 'End-to-end web applications using MongoDB, Express.js, React, and Node.js. From database design to beautiful frontend — complete solutions delivered.',
-    tags: ['MongoDB', 'Express.js', 'React', 'Node.js'],
-    highlights: ['REST API Development', 'Database Design', 'Authentication', 'Deployment'],
-    color: '#a855f7'
+    id: 'frontend-ui',
+    title: 'Frontend & UI Prototypes',
+    tag: 'UI & Motion',
+    desc: 'Building clean, responsive interfaces and interactive UI motion using React, Tailwind CSS, and Framer Motion with honest, practical scope.',
+    points: [
+      'Responsive layouts across mobile and desktop viewports',
+      'Smooth UI transitions & interactive component prototypes',
+      'Clean dark/glassy styling kept focused and readable',
+    ],
+    icon: Layout,
   },
   {
-    icon: '🎨',
-    number: '02',
-    title: 'Frontend Development',
-    subtitle: 'React + Tailwind',
-    desc: 'Pixel-perfect, responsive, and animated web interfaces. Clean code, smooth interactions, and great user experience — exactly how you imagined it.',
-    tags: ['React.js', 'Tailwind CSS', 'Framer Motion', 'JavaScript'],
-    highlights: ['Responsive Design', 'Animations', 'Component Library', 'Performance'],
-    color: '#ec4899'
+    id: 'workflow-deploy',
+    title: 'Developer Workflow & Deployment',
+    tag: 'Tools & Live Builds',
+    desc: 'Organizing code with Git & GitHub, working across VS Code and IntelliJ IDEA, and shipping web builds cleanly on Vercel.',
+    points: [
+      'Structured commits and clean repository habits on Git & GitHub',
+      'Practical editor setup in VS Code and IntelliJ IDEA',
+      'Live web build deployment and preview checks on Vercel',
+    ],
+    icon: GitBranch,
   },
 ];
 
-const Services = () => (
-  <section id="services" className="min-h-screen flex flex-col justify-center px-[6%] md:px-[10%] py-24 relative z-10">
+const Services = () => {
+  const [focusedIndex, setFocusedIndex] = useState(0);
+  const [hoveredIndex, setHoveredIndex] = useState(null);
+  const [tilt, setTilt] = useState({ id: null, x: 0, y: 0 });
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== 'undefined' ? window.innerWidth < 640 : false
+  );
 
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-      viewport={{ once: true }}>
-      <div className="flex items-center gap-3 mb-2">
-        <div className="h-px w-10" style={{ background: 'linear-gradient(90deg, transparent, #a855f7)' }} />
-        <span className="text-purple-400 text-sm font-rajdhani tracking-[3px] uppercase">What I offer</span>
-      </div>
-      <p className="section-title">Services</p>
-      <div className="section-line" />
-    </motion.div>
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 640);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
-    <div className="flex flex-col gap-6">
-      {services.map(({ icon, number, title, subtitle, desc, tags, highlights, color }, i) => (
+  // Automatically alternate subtle spotlight focus between the two cards when not hovered
+  useEffect(() => {
+    if (hoveredIndex !== null) return;
+    const interval = setInterval(() => {
+      setFocusedIndex((prev) => (prev === 0 ? 1 : 0));
+    }, 4500);
+    return () => clearInterval(interval);
+  }, [hoveredIndex]);
+
+  const activeIndex = hoveredIndex !== null ? hoveredIndex : focusedIndex;
+
+  const handleMouseMove = (e, id) => {
+    if (isMobile) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ id, x: -py * 7, y: px * 9 });
+  };
+
+  const handleMouseLeave = () => {
+    setHoveredIndex(null);
+    setTilt({ id: null, x: 0, y: 0 });
+  };
+
+  return (
+    <section
+      id="services"
+      className="relative min-h-screen w-full max-w-full bg-[#09090b] text-white flex flex-col justify-center px-4 sm:px-10 lg:px-20 pt-24 pb-12 overflow-x-clip overflow-y-hidden"
+    >
+      <HeroParticles />
+
+      <div className="max-w-5xl w-full mx-auto z-10 space-y-8">
+        {/* Header */}
         <motion.div
-          key={title}
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          whileHover={{ borderColor: `${color}44`, boxShadow: `0 0 40px ${color}12` }}
-          className="rounded-2xl p-7 md:p-8 relative overflow-hidden"
-          style={{ background: 'rgba(168,85,247,0.03)', border: '1px solid rgba(168,85,247,0.12)' }}>
-
-          {/* Top glow line */}
-          <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            transition={{ duration: 1, delay: i * 0.15 + 0.3 }}
-            viewport={{ once: true }}
-            style={{
-              position: 'absolute', top: 0, left: 0, right: 0,
-              height: '1.5px',
-              background: `linear-gradient(90deg, transparent, ${color}, transparent)`,
-              transformOrigin: 'left'
-            }} />
-
-          {/* Number bg */}
-          <span className="absolute right-8 top-6 font-orbitron font-black"
-            style={{ fontSize: '5rem', color: `${color}08`, lineHeight: 1 }}>
-            {number}
-          </span>
-
-          <div className="flex flex-col md:flex-row gap-8 items-start">
-
-            {/* Left */}
-            <div className="flex-1">
-              <div className="flex items-center gap-4 mb-4">
-                <motion.div
-                  whileHover={{ rotate: [0, -10, 10, 0], scale: 1.1 }}
-                  transition={{ duration: 0.4 }}
-                  className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl flex-shrink-0"
-                  style={{ background: `${color}12`, border: `1px solid ${color}25` }}>
-                  {icon}
-                </motion.div>
-                <div>
-                  <p className="font-orbitron font-black text-base text-white">{title}</p>
-                  <p className="text-xs font-orbitron tracking-widest mt-0.5" style={{ color }}>{subtitle}</p>
-                </div>
-              </div>
-
-              <p className="text-gray-500 text-sm leading-relaxed mb-5 max-w-lg">{desc}</p>
-
-              {/* Tech tags */}
-              <div className="flex flex-wrap gap-2">
-                {tags.map(tag => (
-                  <motion.span
-                    key={tag}
-                    whileHover={{ scale: 1.08, y: -2 }}
-                    className="px-3 py-1 text-xs font-orbitron rounded-full"
-                    style={{ background: `${color}10`, border: `1px solid ${color}25`, color }}>
-                    {tag}
-                  </motion.span>
-                ))}
-              </div>
-            </div>
-
-            {/* Right — Highlights */}
-            <div className="md:w-56 flex-shrink-0">
-              <p className="text-xs font-orbitron text-gray-600 tracking-widest mb-3 uppercase">
-                What you get
-              </p>
-              <div className="space-y-2">
-                {highlights.map((h, idx) => (
-                  <motion.div
-                    key={h}
-                    initial={{ opacity: 0, x: 20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.4, delay: i * 0.1 + idx * 0.08 }}
-                    viewport={{ once: true }}
-                    className="flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 rounded-full flex-shrink-0"
-                      style={{ background: color }} />
-                    <span className="text-gray-400 text-xs font-rajdhani">{h}</span>
-                  </motion.div>
-                ))}
-              </div>
-
-              {/* CTA */}
-              <motion.a
-                href="#contact"
-                whileHover={{ scale: 1.05, boxShadow: `0 0 20px ${color}40` }}
-                whileTap={{ scale: 0.97 }}
-                className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 rounded-full text-xs font-orbitron font-bold no-underline text-white"
-                style={{ background: `linear-gradient(135deg, #a855f7, #ec4899)` }}>
-                Hire Me
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5">
-                  <path d="M7 17L17 7M17 7H7M17 7v10"/>
-                </svg>
-              </motion.a>
-            </div>
+          className="space-y-2 text-left max-w-2xl"
+        >
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-zinc-300 text-xs font-mono backdrop-blur-md">
+            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span>SERVICES • WHAT I CAN HELP WITH</span>
           </div>
+
+          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+            How I can{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-emerald-400">
+              contribute.
+            </span>
+          </h2>
         </motion.div>
-      ))}
-    </div>
 
-    {/* Bottom note */}
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: 0.4 }}
-      viewport={{ once: true }}
-      className="mt-10 text-center">
-      <p className="text-xs font-orbitron text-gray-700 tracking-widest">
-        💬 HAVE A PROJECT IN MIND?{' '}
-        <a href="#contact" className="no-underline" style={{ color: '#a855f7' }}>
-          LET'S TALK →
-        </a>
-      </p>
-    </motion.div>
+        {/* 2 Clean Honest Service Cards with Spotlight + 3D Tilt */}
+        <div
+          style={{ perspective: 1200 }}
+          className="grid grid-cols-1 md:grid-cols-2 gap-6"
+        >
+          {servicesData.map((service, idx) => {
+            const Icon = service.icon;
+            const isHighlighted = activeIndex === idx;
+            const isTilting = tilt.id === service.id;
 
-  </section>
-);
+            return (
+              <motion.div
+                key={service.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                animate={{
+                  y: isHighlighted ? -6 : 0,
+                  scale: isHighlighted ? 1.01 : 0.99,
+                  rotateX: isTilting ? tilt.x : 0,
+                  rotateY: isTilting ? tilt.y : 0,
+                }}
+                transition={{
+                  type: 'spring',
+                  stiffness: 180,
+                  damping: 22,
+                }}
+                onMouseEnter={() => setHoveredIndex(idx)}
+                onMouseMove={(e) => handleMouseMove(e, service.id)}
+                onMouseLeave={handleMouseLeave}
+                style={{
+                  transformStyle: 'preserve-3d',
+                  background: isHighlighted
+                    ? 'linear-gradient(145deg, rgba(255,255,255,0.09) 0%, rgba(16,185,129,0.09) 52%, rgba(255,255,255,0.02) 100%)'
+                    : 'linear-gradient(145deg, rgba(255,255,255,0.06) 0%, rgba(16,185,129,0.04) 50%, rgba(255,255,255,0.01) 100%)',
+                  boxShadow: isHighlighted
+                    ? '0 24px 55px rgba(0,0,0,0.5), 0 0 30px rgba(16,185,129,0.08), inset 0 1px 0 rgba(255,255,255,0.18)'
+                    : '0 16px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1)',
+                }}
+                className={`relative rounded-2xl border p-6 sm:p-7 flex flex-col justify-between backdrop-blur-xl transition-colors overflow-hidden ${
+                  isHighlighted ? 'border-emerald-400/55' : 'border-white/12'
+                }`}
+              >
+                {/* Animated Top Accent Line */}
+                <motion.div
+                  animate={{
+                    opacity: isHighlighted ? 1 : 0.25,
+                    scaleX: isHighlighted ? 1 : 0.4,
+                  }}
+                  transition={{ duration: 0.45 }}
+                  style={{
+                    background:
+                      'linear-gradient(90deg, transparent, rgba(52,211,153,0.85), transparent)',
+                  }}
+                  className="absolute top-0 left-0 right-0 h-[2px] origin-center"
+                />
+
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <motion.div
+                      animate={{ scale: isHighlighted ? 1.06 : 1 }}
+                      transition={{ duration: 0.35 }}
+                      className="w-11 h-11 rounded-xl bg-emerald-400/10 border border-emerald-400/25 flex items-center justify-center"
+                    >
+                      <Icon className="w-5 h-5 text-emerald-300" />
+                    </motion.div>
+
+                    <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-emerald-300">
+                      {service.tag}
+                    </span>
+                  </div>
+
+                  <div className="space-y-2">
+                    <h3 className="text-xl sm:text-2xl font-bold text-white">
+                      {service.title}
+                    </h3>
+                    <p className="text-sm text-zinc-300/85 leading-relaxed">
+                      {service.desc}
+                    </p>
+                  </div>
+
+                  <ul className="space-y-2 pt-2 text-xs sm:text-sm text-zinc-300/80">
+                    {service.points.map((point, pIdx) => (
+                      <motion.li
+                        key={point}
+                        initial={{ opacity: 0, x: -10 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.35, delay: 0.15 + pIdx * 0.08 }}
+                        viewport={{ once: true }}
+                        className="flex items-start gap-2.5"
+                      >
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 mt-2 shrink-0" />
+                        <span>{point}</span>
+                      </motion.li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};
 
 export default Services;
