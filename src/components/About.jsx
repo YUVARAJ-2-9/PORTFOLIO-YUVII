@@ -78,9 +78,9 @@ const About = () => {
   }, [paused]);
 
   const getCardTransform = (index) => {
-    const fanAngles = isMobile ? [-14, -5, 5, 14] : [-18, -6, 6, 18];
-    const fanX = isMobile ? [-62, -21, 21, 62] : [-128, -43, 43, 128];
-    const fanY = isMobile ? [12, 2, 2, 12] : [18, 2, 2, 18];
+    const fanAngles = isMobile ? [-11, -4, 4, 11] : [-18, -6, 6, 18];
+    const fanX = isMobile ? [-48, -16, 16, 48] : [-128, -43, 43, 128];
+    const fanY = isMobile ? [10, 2, 2, 10] : [18, 2, 2, 18];
 
     if (phase === 'fan') {
       return {
@@ -107,7 +107,7 @@ const About = () => {
     const weaveOrder = [0, 2, 1, 3];
     const weaveRank = weaveOrder.indexOf(index);
     const dir = index % 2 === 0 ? -1 : 1;
-    const spread = isMobile ? 42 : 76;
+    const spread = isMobile ? 34 : 76;
 
     return {
       x: [0, dir * spread, -dir * (spread * 0.45), 0],
@@ -127,39 +127,39 @@ const About = () => {
   return (
     <section
       id="about"
-      className="relative min-h-screen w-full max-w-full bg-[#09090b] text-white flex items-center px-5 sm:px-12 lg:px-20 pt-24 pb-12 overflow-x-clip overflow-y-hidden"
+      className="relative min-h-[100dvh] w-full max-w-full bg-[#09090b] text-white flex items-center px-4 sm:px-8 md:px-12 lg:px-20 py-14 sm:py-20 overflow-x-clip"
     >
       <HeroParticles />
 
-      <div className="max-w-6xl w-full mx-auto z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div className="max-w-6xl w-full mx-auto z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center">
         {/* Left Side: Clean & Focused Intro */}
         <motion.div
           initial={{ opacity: 0, x: -24 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="lg:col-span-6 space-y-6 text-left max-w-xl"
+          className="lg:col-span-6 space-y-4 sm:space-y-6 text-left max-w-xl w-full"
         >
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.06] border border-white/15 text-zinc-200 text-xs font-mono backdrop-blur-md">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+          <div className="inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/[0.06] border border-white/15 text-zinc-200 text-[11px] sm:text-xs font-mono backdrop-blur-md">
+            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
             <span>ABOUT ME • LEARNING PHASE</span>
           </div>
 
-          <h2 className="text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight text-white leading-[1.12]">
+          <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight text-white leading-[1.12]">
             Still learning,{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-emerald-400">
               upgrading step by step.
             </span>
           </h2>
 
-          <p className="text-base sm:text-lg text-zinc-300/90 leading-relaxed font-normal">
+          <p className="text-sm sm:text-base md:text-lg text-zinc-300/90 leading-relaxed font-normal">
             I&apos;m <span className="text-white font-semibold">Yuvaraj</span>, a B.Sc. Computer
             Science student at KG College of Arts &amp; Science. I&apos;m not claiming to be a
             complete software engineer yet—right now I&apos;m focusing on Core CS, OOPs, and
             building real habits one day at a time.
           </p>
 
-          <div className="pt-4 flex flex-wrap gap-x-7 gap-y-3 text-xs sm:text-sm font-mono text-zinc-300 border-t border-white/15">
+          <div className="pt-3 sm:pt-4 flex flex-wrap gap-x-5 sm:gap-x-7 gap-y-2.5 text-xs sm:text-sm font-mono text-zinc-300 border-t border-white/15">
             <span className="inline-flex items-center gap-2">
               <GraduationCap className="w-4 h-4 text-emerald-400 shrink-0" />
               B.Sc. Computer Science
@@ -173,11 +173,13 @@ const About = () => {
 
         {/* Right Side: Glassy 4-Card Rummy Fan & Weave Shuffle */}
         <div
-          className="lg:col-span-6 w-full flex items-center justify-center min-h-[340px] sm:min-h-[430px] relative select-none overflow-hidden sm:overflow-visible"
+          className="lg:col-span-6 w-full flex items-center justify-center min-h-[280px] sm:min-h-[410px] relative select-none overflow-x-clip sm:overflow-visible"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
+          onTouchStart={() => setPaused(true)}
+          onTouchEnd={() => setPaused(false)}
         >
-          <div className="relative w-full h-[300px] sm:h-[360px] flex items-center justify-center">
+          <div className="relative w-full h-[270px] sm:h-[350px] flex items-center justify-center">
             {rummyCards.map((card, idx) => {
               const Icon = card.icon;
               const target = getCardTransform(idx);
@@ -200,10 +202,10 @@ const About = () => {
                     boxShadow:
                       '0 20px 45px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.16)',
                   }}
-                  className="absolute w-40 sm:w-56 h-60 sm:h-72 rounded-2xl border border-white/15 hover:border-emerald-400/50 p-4 sm:p-5 flex flex-col justify-between backdrop-blur-xl cursor-pointer transition-colors"
+                  className="absolute w-36 sm:w-56 h-56 sm:h-72 rounded-2xl border border-white/15 hover:border-emerald-400/50 p-3.5 sm:p-5 flex flex-col justify-between backdrop-blur-xl cursor-pointer transition-colors"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="text-[9px] sm:text-[10px] font-mono tracking-wider sm:tracking-widest text-emerald-300">
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="text-[9px] sm:text-[10px] font-mono tracking-wider sm:tracking-widest text-emerald-300 truncate">
                       {card.tag}
                     </span>
                     <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-300 shrink-0" />
