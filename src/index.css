@@ -4,85 +4,103 @@
 @tailwind components;
 @tailwind utilities;
 
-* { scroll-behavior: smooth; }
+* {
+  scroll-behavior: smooth;
+}
 
-body { background: #030712; overflow-x: hidden; }
+html,
+body {
+  background-color: #09090b;
+  color: #ffffff;
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+  -webkit-overflow-scrolling: touch;
+}
 
 @layer components {
   .section-title {
     @apply font-orbitron font-black text-4xl mb-3;
-    background: linear-gradient(135deg, #a855f7, #ec4899);
+    background: linear-gradient(135deg, #34d399, #10b981);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
+
   .section-line {
     @apply w-16 h-1 rounded-full mb-12;
-    background: linear-gradient(135deg, #a855f7, #ec4899);
-    box-shadow: 0 0 12px #a855f7, 0 0 24px #a855f744;
+    background: linear-gradient(135deg, #34d399, #10b981);
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.45);
   }
+
   .nav-link {
-    @apply text-gray-500 no-underline font-orbitron font-bold text-xs tracking-widest transition-all duration-200;
+    @apply text-zinc-400 no-underline font-orbitron font-bold text-xs tracking-widest transition-all duration-200;
   }
+
   .nav-link:hover {
-    color: #a855f7;
-    text-shadow: 0 0 10px #a855f7;
+    color: #34d399;
+    text-shadow: 0 0 10px rgba(52, 211, 153, 0.4);
   }
+
   .btn-primary {
     @apply px-8 py-3 rounded-lg font-orbitron font-bold text-xs tracking-widest text-white no-underline transition-all duration-300;
-    background: linear-gradient(135deg, #a855f7, #ec4899);
-    box-shadow: 0 0 20px rgba(168,85,247,0.35);
+    background: linear-gradient(135deg, #10b981, #059669);
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
   }
+
   .btn-primary:hover {
-    box-shadow: 0 0 35px rgba(168,85,247,0.6);
+    box-shadow: 0 0 32px rgba(16, 185, 129, 0.5);
     transform: translateY(-2px);
   }
+
   .btn-outline {
     @apply px-8 py-3 rounded-lg font-orbitron font-bold text-xs tracking-widest no-underline transition-all duration-300;
-    border: 1px solid #a855f7;
-    color: #a855f7;
+    border: 1px solid rgba(52, 211, 153, 0.6);
+    color: #34d399;
   }
+
   .btn-outline:hover {
-    background: rgba(168,85,247,0.1);
-    box-shadow: 0 0 20px rgba(168,85,247,0.25);
+    background: rgba(16, 185, 129, 0.12);
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.25);
     transform: translateY(-2px);
   }
 }
+
 section {
-  background: transparent !important;
-}
-/* Section fade transition */
-.section-wrap {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.9s ease, transform 0.9s ease;
+  min-height: 100dvh;
+  overflow-x: clip;
 }
 
-.section-wrap.visible {
+.section-wrap {
   opacity: 1;
   transform: translateY(0);
+  transition: opacity 0.5s ease, transform 0.5s ease;
 }
-/* Hero always visible */
-.section-wrap:first-child {
-  opacity: 1;
-  transform: translateY(0);
-}
+
 /* Mobile responsive */
 @media (max-width: 768px) {
   section {
-    padding-left: 6% !important;
-    padding-right: 6% !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
   }
 
   .section-title {
     font-size: 1.8rem !important;
   }
 }
+
 @keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 @keyframes marquee-reverse {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0); }
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
 }
