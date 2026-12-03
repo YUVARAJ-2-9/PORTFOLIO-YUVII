@@ -29,7 +29,7 @@ const deckProjects = [
 ];
 
 const Projects = () => {
-  const [phase, setPhase] = useState('orbiting'); // 'orbiting' -> 'settled'
+  const [phase, setPhase] = useState('orbiting');
   const [orbitAngle, setOrbitAngle] = useState(0);
   const [cycle, setCycle] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -45,7 +45,6 @@ const Projects = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Automatic circular orbit sweep -> settle into deck -> automatically repeat after pause
   useEffect(() => {
     let rafId;
     let reOrbitTimer;
@@ -68,7 +67,6 @@ const Projects = () => {
         rafId = requestAnimationFrame(step);
       } else {
         setPhase('settled');
-        // Automatically trigger next circular orbit cycle after 7.5s
         reOrbitTimer = setTimeout(() => {
           if (!cancelled) {
             setCycle((c) => c + 1);
@@ -113,20 +111,20 @@ const Projects = () => {
     setTilt({ x: 0, y: 0 });
   };
 
-  const orbitRadiusX = isMobile ? 36 : 105;
-  const orbitRadiusY = isMobile ? 24 : 68;
+  const orbitRadiusX = isMobile ? 24 : 96;
+  const orbitRadiusY = isMobile ? 16 : 62;
 
   return (
     <section
       id="projects"
-      className="relative min-h-screen w-full max-w-full bg-[#09090b] text-white flex flex-col justify-center px-4 sm:px-10 lg:px-20 pt-24 pb-12 overflow-x-clip overflow-y-hidden"
+      className="relative w-full max-w-full bg-[#09090b] text-white py-14 sm:py-20 lg:min-h-[100dvh] flex flex-col justify-center px-4 sm:px-10 lg:px-20 overflow-x-clip"
     >
       <HeroParticles />
 
-      <div className="max-w-5xl w-full mx-auto z-10 space-y-6 sm:space-y-8">
+      <div className="max-w-5xl w-full mx-auto z-10 space-y-6">
         {/* Header */}
-        <div className="space-y-2 text-left max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-zinc-300 text-xs font-mono backdrop-blur-md">
+        <div className="space-y-1.5 text-left max-w-2xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-zinc-300 text-[11px] font-mono backdrop-blur-md">
             <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
             <span>PROJECTS • HONEST STAGE</span>
           </div>
@@ -140,13 +138,13 @@ const Projects = () => {
         </div>
 
         {/* Circular Orbit Sweep -> Stacked Deck Stage */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
           {/* Left: Interactive Cards */}
           <div
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
             style={{ perspective: 1200 }}
-            className="lg:col-span-7 relative h-[330px] sm:h-[380px] flex items-center justify-center select-none w-full"
+            className="lg:col-span-7 relative min-h-[275px] sm:min-h-[340px] flex items-center justify-center select-none w-full"
           >
             {deckProjects.map((proj, idx) => {
               const Icon = proj.icon;
@@ -160,24 +158,24 @@ const Projects = () => {
               const settledX = shuffling
                 ? isFront
                   ? isMobile
-                    ? 24
-                    : 55
+                    ? 16
+                    : 48
                   : isMobile
-                  ? -24
-                  : -45
+                  ? -16
+                  : -40
                 : isFront
                 ? 0
                 : isMobile
-                ? 10
-                : 22;
-              const settledY = shuffling ? -10 : isFront ? 0 : isMobile ? 8 : 12;
+                ? 8
+                : 20;
+              const settledY = shuffling ? -8 : isFront ? 0 : isMobile ? 6 : 12;
               const settledRotate = shuffling
                 ? isFront
-                  ? 6
-                  : -6
+                  ? 5
+                  : -5
                 : isFront
                 ? 0
-                : 3.5;
+                : 3;
 
               const isOrbiting = phase === 'orbiting';
 
@@ -188,8 +186,8 @@ const Projects = () => {
                   animate={{
                     x: isOrbiting ? orbitX : settledX,
                     y: isOrbiting ? orbitY : settledY,
-                    rotate: isOrbiting ? (idx === 0 ? -5 : 5) : settledRotate,
-                    scale: isOrbiting ? 0.9 : isFront ? 1 : 0.95,
+                    rotate: isOrbiting ? (idx === 0 ? -4 : 4) : settledRotate,
+                    scale: isOrbiting ? 0.92 : isFront ? 1 : 0.95,
                     rotateX: !isOrbiting && isFront ? tilt.x : 0,
                     rotateY: !isOrbiting && isFront ? tilt.y : 0,
                   }}
@@ -213,27 +211,29 @@ const Projects = () => {
                         : 'linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(16,185,129,0.03) 60%, rgba(9,9,11,0.92) 100%)',
                     boxShadow:
                       isFront || isOrbiting
-                        ? '0 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.18)'
-                        : '0 14px 35px rgba(0,0,0,0.45)',
+                        ? '0 20px 48px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.18)'
+                        : '0 12px 30px rgba(0,0,0,0.45)',
                   }}
-                  className={`absolute w-full max-w-[440px] rounded-2xl sm:rounded-3xl border p-5 sm:p-7 flex flex-col justify-between backdrop-blur-xl cursor-pointer transition-colors ${
+                  className={`w-full max-w-[440px] rounded-2xl sm:rounded-3xl border p-4 sm:p-7 flex flex-col justify-between backdrop-blur-xl cursor-pointer transition-colors ${
+                    idx === 0 ? 'relative' : 'absolute top-0 left-0 right-0 mx-auto'
+                  } ${
                     isFront || isOrbiting
                       ? 'border-emerald-400/50'
                       : 'border-white/10 opacity-75'
                   }`}
                 >
-                  <div className="space-y-3 sm:space-y-4">
+                  <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center shrink-0">
-                        <Icon className="w-5 h-5 text-emerald-300" />
+                      <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center shrink-0">
+                        <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-300" />
                       </div>
-                      <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-emerald-300">
+                      <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-emerald-300">
                         {proj.status}
                       </span>
                     </div>
 
-                    <div className="space-y-1.5">
-                      <h3 className="text-xl sm:text-2xl font-extrabold text-white">
+                    <div className="space-y-1">
+                      <h3 className="text-lg sm:text-2xl font-extrabold text-white">
                         {proj.title}
                       </h3>
                       <p className="text-xs sm:text-sm text-zinc-200/85 leading-relaxed">
@@ -242,12 +242,12 @@ const Projects = () => {
                     </div>
                   </div>
 
-                  <div className="pt-4 mt-4 border-t border-white/10 flex items-center justify-between gap-2 flex-wrap">
-                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                  <div className="pt-3 mt-3 border-t border-white/10 flex items-center justify-between gap-2 flex-wrap">
+                    <div className="flex flex-wrap gap-1.5">
                       {proj.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="text-[10px] font-mono px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-zinc-300"
+                          className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/10 text-zinc-300"
                         >
                           {tag}
                         </span>
@@ -271,8 +271,8 @@ const Projects = () => {
           </div>
 
           {/* Right: Deck Selector & Honest Note */}
-          <div className="lg:col-span-5 space-y-4 text-left w-full">
-            <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4 sm:p-5 backdrop-blur-xl space-y-3.5">
+          <div className="lg:col-span-5 space-y-3 text-left w-full">
+            <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4 sm:p-5 backdrop-blur-xl space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono text-emerald-300 inline-flex items-center gap-1.5">
                   <Layers className="w-3.5 h-3.5" />
@@ -283,7 +283,7 @@ const Projects = () => {
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+              <div className="grid grid-cols-2 lg:grid-cols-1 gap-2">
                 {deckProjects.map((proj, idx) => {
                   const selected = idx === activeIndex;
                   return (
@@ -291,7 +291,7 @@ const Projects = () => {
                       key={proj.id}
                       type="button"
                       onClick={() => handleSelectCard(idx)}
-                      className={`w-full px-4 py-3 rounded-xl border text-left transition-colors cursor-pointer flex items-center justify-between gap-2 ${
+                      className={`w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl border text-left transition-colors cursor-pointer flex items-center justify-between gap-2 ${
                         selected
                           ? 'bg-emerald-400/15 border-emerald-400/50 text-white'
                           : 'bg-white/[0.03] border-white/10 text-zinc-400 hover:text-zinc-200'
@@ -301,11 +301,11 @@ const Projects = () => {
                         <span className="text-[10px] font-mono text-emerald-300 block">
                           {proj.status}
                         </span>
-                        <span className="text-sm font-bold truncate block">
+                        <span className="text-xs sm:text-sm font-bold truncate block">
                           {proj.title}
                         </span>
                       </div>
-                      <span className="text-xs font-mono text-emerald-300 shrink-0">
+                      <span className="hidden sm:inline text-xs font-mono text-emerald-300 shrink-0">
                         {selected ? 'Active' : 'Open'}
                       </span>
                     </button>

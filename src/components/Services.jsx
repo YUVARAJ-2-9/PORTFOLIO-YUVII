@@ -44,7 +44,6 @@ const Services = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Automatically alternate subtle spotlight focus between the two cards when not hovered
   useEffect(() => {
     if (hoveredIndex !== null) return;
     const interval = setInterval(() => {
@@ -71,20 +70,20 @@ const Services = () => {
   return (
     <section
       id="services"
-      className="relative min-h-screen w-full max-w-full bg-[#09090b] text-white flex flex-col justify-center px-4 sm:px-10 lg:px-20 pt-24 pb-12 overflow-x-clip overflow-y-hidden"
+      className="relative w-full max-w-full bg-[#09090b] text-white py-14 sm:py-20 lg:min-h-[100dvh] flex flex-col justify-center px-4 sm:px-10 lg:px-20 overflow-x-clip"
     >
       <HeroParticles />
 
-      <div className="max-w-5xl w-full mx-auto z-10 space-y-8">
+      <div className="max-w-5xl w-full mx-auto z-10 space-y-6">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.45 }}
           viewport={{ once: true }}
-          className="space-y-2 text-left max-w-2xl"
+          className="space-y-1.5 text-left max-w-2xl"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-zinc-300 text-xs font-mono backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-zinc-300 text-[11px] font-mono backdrop-blur-md">
             <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
             <span>SERVICES • WHAT I CAN HELP WITH</span>
           </div>
@@ -97,10 +96,10 @@ const Services = () => {
           </h2>
         </motion.div>
 
-        {/* 2 Clean Honest Service Cards with Spotlight + 3D Tilt */}
+        {/* 2 Clean Honest Service Cards */}
         <div
           style={{ perspective: 1200 }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 gap-5"
         >
           {servicesData.map((service, idx) => {
             const Icon = service.icon;
@@ -110,12 +109,12 @@ const Services = () => {
             return (
               <motion.div
                 key={service.id}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 animate={{
-                  y: isHighlighted ? -6 : 0,
-                  scale: isHighlighted ? 1.01 : 0.99,
+                  y: !isMobile && isHighlighted ? -5 : 0,
+                  scale: !isMobile && isHighlighted ? 1.01 : 1,
                   rotateX: isTilting ? tilt.x : 0,
                   rotateY: isTilting ? tilt.y : 0,
                 }}
@@ -133,14 +132,13 @@ const Services = () => {
                     ? 'linear-gradient(145deg, rgba(255,255,255,0.09) 0%, rgba(16,185,129,0.09) 52%, rgba(255,255,255,0.02) 100%)'
                     : 'linear-gradient(145deg, rgba(255,255,255,0.06) 0%, rgba(16,185,129,0.04) 50%, rgba(255,255,255,0.01) 100%)',
                   boxShadow: isHighlighted
-                    ? '0 24px 55px rgba(0,0,0,0.5), 0 0 30px rgba(16,185,129,0.08), inset 0 1px 0 rgba(255,255,255,0.18)'
-                    : '0 16px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1)',
+                    ? '0 20px 45px rgba(0,0,0,0.5), 0 0 24px rgba(16,185,129,0.08), inset 0 1px 0 rgba(255,255,255,0.18)'
+                    : '0 14px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1)',
                 }}
-                className={`relative rounded-2xl border p-6 sm:p-7 flex flex-col justify-between backdrop-blur-xl transition-colors overflow-hidden ${
+                className={`relative rounded-2xl border p-5 sm:p-7 flex flex-col justify-between backdrop-blur-xl transition-colors overflow-hidden ${
                   isHighlighted ? 'border-emerald-400/55' : 'border-white/12'
                 }`}
               >
-                {/* Animated Top Accent Line */}
                 <motion.div
                   animate={{
                     opacity: isHighlighted ? 1 : 0.25,
@@ -154,41 +152,41 @@ const Services = () => {
                   className="absolute top-0 left-0 right-0 h-[2px] origin-center"
                 />
 
-                <div className="space-y-4">
+                <div className="space-y-3.5">
                   <div className="flex items-center justify-between gap-3">
                     <motion.div
-                      animate={{ scale: isHighlighted ? 1.06 : 1 }}
+                      animate={{ scale: isHighlighted ? 1.05 : 1 }}
                       transition={{ duration: 0.35 }}
-                      className="w-11 h-11 rounded-xl bg-emerald-400/10 border border-emerald-400/25 flex items-center justify-center"
+                      className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-emerald-400/10 border border-emerald-400/25 flex items-center justify-center"
                     >
-                      <Icon className="w-5 h-5 text-emerald-300" />
+                      <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-300" />
                     </motion.div>
 
-                    <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-emerald-300">
+                    <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-emerald-300">
                       {service.tag}
                     </span>
                   </div>
 
-                  <div className="space-y-2">
-                    <h3 className="text-xl sm:text-2xl font-bold text-white">
+                  <div className="space-y-1.5">
+                    <h3 className="text-lg sm:text-2xl font-bold text-white">
                       {service.title}
                     </h3>
-                    <p className="text-sm text-zinc-300/85 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-zinc-300/85 leading-relaxed">
                       {service.desc}
                     </p>
                   </div>
 
-                  <ul className="space-y-2 pt-2 text-xs sm:text-sm text-zinc-300/80">
+                  <ul className="space-y-1.5 pt-1 text-xs sm:text-sm text-zinc-300/80">
                     {service.points.map((point, pIdx) => (
                       <motion.li
                         key={point}
-                        initial={{ opacity: 0, x: -10 }}
+                        initial={{ opacity: 0, x: -8 }}
                         whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.35, delay: 0.15 + pIdx * 0.08 }}
+                        transition={{ duration: 0.3, delay: 0.1 + pIdx * 0.06 }}
                         viewport={{ once: true }}
-                        className="flex items-start gap-2.5"
+                        className="flex items-start gap-2"
                       >
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 mt-2 shrink-0" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0" />
                         <span>{point}</span>
                       </motion.li>
                     ))}
