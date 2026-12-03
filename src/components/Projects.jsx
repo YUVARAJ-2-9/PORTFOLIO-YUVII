@@ -1,225 +1,324 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { BellRing, Armchair, ArrowLeft, ArrowUpRight, ExternalLink } from 'lucide-react';
+import { BellRing, Armchair, ExternalLink, Layers } from 'lucide-react';
 import HeroParticles from './HeroParticles';
 
-const projectsData = [
+const deckProjects = [
   {
     id: 'medremindr',
     title: 'MedRemindr',
     status: 'Practice Build',
-    tagline: 'Simple daily medication reminder & check-in concept.',
-    summary:
-      'An early practice build exploring clean daily reminder flows so users can keep track of regular schedules without a cluttered interface.',
-    focus: [
-      'Honest scope kept small while building UI & state habits',
-      'Focused on clear daily dose alerts and simple status feedback',
-      'Iterating step-by-step alongside core CS & Java practice',
-    ],
-    tags: ['Practice Build', 'UI Flow', 'Early Stage'],
+    desc: 'Medication reminder concept focused on daily dose alerts and simple routine tracking without extra clutter.',
+    honesty:
+      'Early practice build—kept focused on clear schedule states while building steady coding habits.',
+    tags: ['Practice Build', 'Reminder Flow'],
     icon: BellRing,
     github: 'https://github.com/YUVARAJ-2-9',
   },
   {
-    id: 'seat-view-booking',
+    id: 'seat-view',
     title: '3D Seat & Screen View',
     status: 'Starting Soon',
-    tagline: 'BookMyShow-inspired seat selection with screen-view preview from the chosen seat.',
-    summary:
-      'A ticket booking concept starting fresh: instead of picking seats only from a flat 2D grid, clicking a 3D seat lets you preview how the screen looks from that seat before deciding or switching.',
-    focus: [
-      'Interactive 3D seat selection linked to a screen-view preview',
-      'Compare viewing angles/distances before committing to a seat',
-      'Currently in planning & early setup phase—no over-promises',
-    ],
-    tags: ['3D Seat Concept', 'Booking UX', 'Starting Soon'],
+    desc: 'BookMyShow-inspired seat selection where clicking a 3D seat lets you preview how the screen looks from that exact seat before booking.',
+    honesty:
+      'Starting fresh—exploring how 3D seat angle and screen view preview can help compare seats.',
+    tags: ['3D Seat View', 'Starting Soon'],
     icon: Armchair,
     github: 'https://github.com/YUVARAJ-2-9',
   },
 ];
 
 const Projects = () => {
-  const [selectedProject, setSelectedProject] = useState(null);
+  const [phase, setPhase] = useState('orbiting'); // 'orbiting' -> 'settled'
+  const [orbitAngle, setOrbitAngle] = useState(0);
+  const [cycle, setCycle] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [shuffling, setShuffling] = useState(false);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== 'undefined' ? window.innerWidth < 640 : false
+  );
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 640);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  // Automatic circular orbit sweep -> settle into deck -> automatically repeat after pause
+  useEffect(() => {
+    let rafId;
+    let reOrbitTimer;
+    let cancelled = false;
+
+    setOrbitAngle(0);
+    setPhase('orbiting');
+
+    const startTime = performance.now();
+    const orbitDuration = 2200;
+
+    const step = (now) => {
+      if (cancelled) return;
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / orbitDuration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setOrbitAngle(eased * 360);
+
+      if (progress < 1) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        setPhase('settled');
+        // Automatically trigger next circular orbit cycle after 7.5s
+        reOrbitTimer = setTimeout(() => {
+          if (!cancelled) {
+            setCycle((c) => c + 1);
+          }
+        }, 7500);
+      }
+    };
+
+    rafId = requestAnimationFrame(step);
+
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(rafId);
+      clearTimeout(reOrbitTimer);
+    };
+  }, [cycle]);
+
+  const handleSelectCard = (targetIndex) => {
+    if (phase !== 'settled') return;
+
+    const nextIndex =
+      targetIndex === activeIndex
+        ? (activeIndex + 1) % deckProjects.length
+        : targetIndex;
+
+    setShuffling(true);
+    setTimeout(() => {
+      setActiveIndex(nextIndex);
+      setShuffling(false);
+    }, 220);
+  };
+
+  const handleMouseMove = (e) => {
+    if (phase !== 'settled' || isMobile) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ x: -py * 8, y: px * 10 });
+  };
+
+  const handleMouseLeave = () => {
+    setTilt({ x: 0, y: 0 });
+  };
+
+  const orbitRadiusX = isMobile ? 36 : 105;
+  const orbitRadiusY = isMobile ? 24 : 68;
 
   return (
     <section
       id="projects"
-      className="relative min-h-screen w-full max-w-full bg-[#09090b] text-white flex flex-col justify-center px-5 sm:px-12 lg:px-20 pt-24 pb-12 overflow-x-clip overflow-y-hidden"
+      className="relative min-h-screen w-full max-w-full bg-[#09090b] text-white flex flex-col justify-center px-4 sm:px-10 lg:px-20 pt-24 pb-12 overflow-x-clip overflow-y-hidden"
     >
       <HeroParticles />
 
-      <div className="max-w-5xl w-full mx-auto z-10 space-y-8">
-        {!selectedProject ? (
-          <>
-            {/* Header */}
-            <div className="space-y-2.5 text-left max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-zinc-300 text-xs font-mono backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>PROJECTS • REAL &amp; HONEST</span>
-              </div>
+      <div className="max-w-5xl w-full mx-auto z-10 space-y-6 sm:space-y-8">
+        {/* Header */}
+        <div className="space-y-2 text-left max-w-2xl">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-zinc-300 text-xs font-mono backdrop-blur-md">
+            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span>PROJECTS • HONEST STAGE</span>
+          </div>
 
-              <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
-                What I&apos;m{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-emerald-400">
-                  building next.
-                </span>
-              </h2>
+          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+            What I&apos;m{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-emerald-400">
+              building next.
+            </span>
+          </h2>
+        </div>
 
-              <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
-                Tap any card to open its full project view—honest current stage, no inflated
-                claims.
-              </p>
-            </div>
+        {/* Circular Orbit Sweep -> Stacked Deck Stage */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          {/* Left: Interactive Cards */}
+          <div
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
+            style={{ perspective: 1200 }}
+            className="lg:col-span-7 relative h-[330px] sm:h-[380px] flex items-center justify-center select-none w-full"
+          >
+            {deckProjects.map((proj, idx) => {
+              const Icon = proj.icon;
+              const isFront = idx === activeIndex;
 
-            {/* 2 Clean Glassy Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {projectsData.map((project, idx) => {
-                const Icon = project.icon;
+              const baseAngle = idx * 180;
+              const rad = ((baseAngle + orbitAngle) * Math.PI) / 180;
+              const orbitX = Math.cos(rad) * orbitRadiusX;
+              const orbitY = Math.sin(rad) * orbitRadiusY;
 
-                return (
-                  <motion.div
-                    key={project.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: idx * 0.1 }}
-                    viewport={{ once: true }}
-                    whileHover={{ y: -6 }}
-                    onClick={() => setSelectedProject(project)}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        setSelectedProject(project);
-                      }
-                    }}
-                    style={{
-                      background:
-                        'linear-gradient(145deg, rgba(255,255,255,0.08) 0%, rgba(16,185,129,0.06) 50%, rgba(255,255,255,0.02) 100%)',
-                      boxShadow:
-                        '0 20px 45px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.14)',
-                    }}
-                    className="rounded-2xl border border-white/15 hover:border-emerald-400/55 p-6 sm:p-7 flex flex-col justify-between backdrop-blur-xl cursor-pointer transition-colors group"
-                  >
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="w-11 h-11 rounded-xl bg-emerald-400/10 border border-emerald-400/25 flex items-center justify-center">
-                          <Icon className="w-5 h-5 text-emerald-300" />
-                        </div>
+              const settledX = shuffling
+                ? isFront
+                  ? isMobile
+                    ? 24
+                    : 55
+                  : isMobile
+                  ? -24
+                  : -45
+                : isFront
+                ? 0
+                : isMobile
+                ? 10
+                : 22;
+              const settledY = shuffling ? -10 : isFront ? 0 : isMobile ? 8 : 12;
+              const settledRotate = shuffling
+                ? isFront
+                  ? 6
+                  : -6
+                : isFront
+                ? 0
+                : 3.5;
 
-                        <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-emerald-300">
-                          {project.status}
-                        </span>
+              const isOrbiting = phase === 'orbiting';
+
+              return (
+                <motion.div
+                  key={proj.id}
+                  onClick={() => handleSelectCard(idx)}
+                  animate={{
+                    x: isOrbiting ? orbitX : settledX,
+                    y: isOrbiting ? orbitY : settledY,
+                    rotate: isOrbiting ? (idx === 0 ? -5 : 5) : settledRotate,
+                    scale: isOrbiting ? 0.9 : isFront ? 1 : 0.95,
+                    rotateX: !isOrbiting && isFront ? tilt.x : 0,
+                    rotateY: !isOrbiting && isFront ? tilt.y : 0,
+                  }}
+                  transition={
+                    isOrbiting
+                      ? { duration: 0.03, ease: 'linear' }
+                      : { type: 'spring', stiffness: 210, damping: 22 }
+                  }
+                  style={{
+                    zIndex: isOrbiting
+                      ? Math.sin(rad) > 0
+                        ? 20
+                        : 10
+                      : isFront
+                      ? 20
+                      : 10,
+                    transformStyle: 'preserve-3d',
+                    background:
+                      isFront || isOrbiting
+                        ? 'linear-gradient(145deg, rgba(255,255,255,0.09) 0%, rgba(16,185,129,0.08) 55%, rgba(255,255,255,0.02) 100%)'
+                        : 'linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(16,185,129,0.03) 60%, rgba(9,9,11,0.92) 100%)',
+                    boxShadow:
+                      isFront || isOrbiting
+                        ? '0 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.18)'
+                        : '0 14px 35px rgba(0,0,0,0.45)',
+                  }}
+                  className={`absolute w-full max-w-[440px] rounded-2xl sm:rounded-3xl border p-5 sm:p-7 flex flex-col justify-between backdrop-blur-xl cursor-pointer transition-colors ${
+                    isFront || isOrbiting
+                      ? 'border-emerald-400/50'
+                      : 'border-white/10 opacity-75'
+                  }`}
+                >
+                  <div className="space-y-3 sm:space-y-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center shrink-0">
+                        <Icon className="w-5 h-5 text-emerald-300" />
                       </div>
-
-                      <div className="space-y-2">
-                        <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-emerald-200 transition-colors">
-                          {project.title}
-                        </h3>
-                        <p className="text-sm text-zinc-300/80 leading-relaxed">
-                          {project.tagline}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="pt-5 mt-6 border-t border-white/10 flex items-center justify-between gap-3">
-                      <div className="flex flex-wrap gap-2">
-                        {project.tags.slice(0, 2).map((tag) => (
-                          <span
-                            key={tag}
-                            className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-zinc-300"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-
-                      <span className="inline-flex items-center gap-1 text-xs font-mono text-emerald-300">
-                        <span>Open View</span>
-                        <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-emerald-300">
+                        {proj.status}
                       </span>
                     </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </>
-        ) : (
-          /* Dedicated Project Detail View on Tap/Click */
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35 }}
-            style={{
-              background:
-                'linear-gradient(145deg, rgba(255,255,255,0.08) 0%, rgba(16,185,129,0.07) 50%, rgba(255,255,255,0.02) 100%)',
-              boxShadow:
-                '0 24px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.16)',
-            }}
-            className="rounded-3xl border border-white/15 p-6 sm:p-10 backdrop-blur-xl space-y-6"
-          >
-            <div className="flex items-center justify-between gap-4 flex-wrap">
-              <button
-                type="button"
-                onClick={() => setSelectedProject(null)}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.06] hover:bg-white/[0.1] border border-white/15 text-xs font-mono text-zinc-200 transition-colors cursor-pointer"
-              >
-                <ArrowLeft className="w-3.5 h-3.5 text-emerald-300" />
-                <span>Back to Projects</span>
-              </button>
 
-              <span className="text-xs font-mono px-3.5 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/30 text-emerald-300">
-                {selectedProject.status}
-              </span>
-            </div>
+                    <div className="space-y-1.5">
+                      <h3 className="text-xl sm:text-2xl font-extrabold text-white">
+                        {proj.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-zinc-200/85 leading-relaxed">
+                        {proj.desc}
+                      </p>
+                    </div>
+                  </div>
 
-            <div className="space-y-3">
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
-                {selectedProject.title}
-              </h2>
-              <p className="text-sm sm:text-base text-zinc-300/90 leading-relaxed max-w-3xl">
-                {selectedProject.summary}
-              </p>
-            </div>
+                  <div className="pt-4 mt-4 border-t border-white/10 flex items-center justify-between gap-2 flex-wrap">
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                      {proj.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-[10px] font-mono px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-zinc-300"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
 
-            <div className="space-y-2.5 pt-2">
-              <h3 className="text-xs font-mono uppercase tracking-wider text-emerald-300">
-                Current Direction
-              </h3>
-              <ul className="space-y-2 text-sm text-zinc-300/85">
-                {selectedProject.focus.map((point) => (
-                  <li key={point} className="flex items-start gap-2.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 mt-2 shrink-0" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                    <a
+                      href={proj.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-1 text-xs font-mono text-emerald-300 hover:text-emerald-200 transition-colors"
+                    >
+                      <span>GitHub</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
 
-            <div className="pt-5 border-t border-white/10 flex items-center justify-between gap-4 flex-wrap">
-              <div className="flex flex-wrap gap-2">
-                {selectedProject.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-xs font-mono px-3 py-1 rounded-md bg-white/[0.04] border border-white/10 text-zinc-300"
-                  >
-                    {tag}
-                  </span>
-                ))}
+          {/* Right: Deck Selector & Honest Note */}
+          <div className="lg:col-span-5 space-y-4 text-left w-full">
+            <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4 sm:p-5 backdrop-blur-xl space-y-3.5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-mono text-emerald-300 inline-flex items-center gap-1.5">
+                  <Layers className="w-3.5 h-3.5" />
+                  <span>PROJECTS</span>
+                </span>
+                <span className="text-[11px] font-mono text-zinc-400">
+                  {phase === 'orbiting' ? 'ORBITING' : deckProjects[activeIndex].status}
+                </span>
               </div>
 
-              <a
-                href={selectedProject.github}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-400/15 hover:bg-emerald-400/25 border border-emerald-400/40 text-xs font-mono text-emerald-200 transition-colors"
-              >
-                <span>View GitHub</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+                {deckProjects.map((proj, idx) => {
+                  const selected = idx === activeIndex;
+                  return (
+                    <button
+                      key={proj.id}
+                      type="button"
+                      onClick={() => handleSelectCard(idx)}
+                      className={`w-full px-4 py-3 rounded-xl border text-left transition-colors cursor-pointer flex items-center justify-between gap-2 ${
+                        selected
+                          ? 'bg-emerald-400/15 border-emerald-400/50 text-white'
+                          : 'bg-white/[0.03] border-white/10 text-zinc-400 hover:text-zinc-200'
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <span className="text-[10px] font-mono text-emerald-300 block">
+                          {proj.status}
+                        </span>
+                        <span className="text-sm font-bold truncate block">
+                          {proj.title}
+                        </span>
+                      </div>
+                      <span className="text-xs font-mono text-emerald-300 shrink-0">
+                        {selected ? 'Active' : 'Open'}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <p className="text-xs text-zinc-300/80 leading-relaxed pt-2 border-t border-white/10">
+                {deckProjects[activeIndex].honesty}
+              </p>
             </div>
-          </motion.div>
-        )}
+          </div>
+        </div>
       </div>
     </section>
   );
