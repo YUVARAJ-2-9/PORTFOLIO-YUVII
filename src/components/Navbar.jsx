@@ -9,9 +9,8 @@ export const Navbar = ({ activeIndex, setActiveIndex }) => {
     { name: 'About', index: 1 },
     { name: 'Skills', index: 2 },
     { name: 'Projects', index: 3 },
-    { name: 'Services', index: 4 },
-    { name: 'Achievements', index: 5 },
-    { name: 'Contact', index: 6 },
+    { name: 'Services', index: 4 }, 
+    { name: 'Contact', index: 5 },
   ];
 
   return (

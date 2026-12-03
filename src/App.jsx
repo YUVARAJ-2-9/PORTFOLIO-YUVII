@@ -5,7 +5,6 @@ import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Services from './components/Services';
-import Achievements from './components/Achievements';
 import Contact from './components/Contact';
 
 function App() {
@@ -19,7 +18,6 @@ function App() {
     { id: 'skills', name: 'Skills', component: <Skills /> },
     { id: 'projects', name: 'Projects', component: <Projects /> },
     { id: 'services', name: 'Services', component: <Services /> },
-    { id: 'achievements', name: 'Achievements', component: <Achievements /> },
     { id: 'contact', name: 'Contact', component: <Contact /> },
   ];
 
